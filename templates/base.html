@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Список дел{% endblock %}</title>
+  <style>
+    body {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 16px;
+      font: 16px/1.5 system-ui, sans-serif;
+      color: #24292f;
+    }
+
+    a { color: #2055a5; }
+    input, button { font: inherit; padding: 4px 8px; }
+    input[type="checkbox"] { margin-left: 0; }
+    #title { width: min(100%, 360px); box-sizing: border-box; }
+    ul { padding: 0; list-style: none; }
+    li { padding: 12px 0; border-top: 1px solid #d8dee5; overflow-wrap: anywhere; }
+    li form { display: inline; }
+    .actions { margin-top: 4px; display: flex; align-items: center; gap: 12px; }
+    .error { color: #a42621; }
+  </style>
+</head>
+<body>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

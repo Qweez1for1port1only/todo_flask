@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Редактирование задачи{% endblock %}
+{% block content %}
+  <h1>Редактирование задачи</h1>
+
+  {% if error %}
+    <p class="error" role="alert">{{ error }}</p>
+  {% endif %}
+
+  <form method="post">
+    <p>
+      <label for="title">Название задачи</label><br>
+      <input id="title" type="text" name="title" value="{{ task.title }}" required>
+    </p>
+    <p>
+      <label>
+        <input type="checkbox" name="done" {% if task.done %}checked{% endif %}>
+        Выполнена
+      </label>
+    </p>
+    <button type="submit">Сохранить</button>
+    <a href="{{ url_for('index') }}">Отмена</a>
+  </form>
+{% endblock %}

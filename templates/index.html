@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Список дел</h1>
+  <p><a href="{{ url_for('add_task') }}">Добавить задачу</a></p>
+
+  <form method="get" action="{{ url_for('index') }}">
+    <label for="q">Поиск по названию</label>
+    <input id="q" type="search" name="q" value="{{ query }}">
+    <button type="submit">Найти</button>
+    {% if query %}
+      <a href="{{ url_for('index') }}">Сбросить</a>
+    {% endif %}
+  </form>
+
+  {% if tasks %}
+    <ul>
+      {% for task in tasks %}
+        <li>
+          {% if task.done %}
+            <s>{{ task.title }}</s> <small>Выполнена</small>
+          {% else %}
+            {{ task.title }}
+          {% endif %}
+
+          <div class="actions">
+            <a href="{{ url_for('edit_task', task_id=task.id) }}">Изменить</a>
+            <form method="post" action="{{ url_for('delete_task', task_id=task.id) }}">
+              <button type="submit">Удалить</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% elif query %}
+    <p>Задачи по этому запросу не найдены.</p>
+  {% else %}
+    <p>Список дел пока пуст.</p>
+  {% endif %}
+{% endblock %}
